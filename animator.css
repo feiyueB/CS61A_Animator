@@ -1,0 +1,338 @@
+/* All styling for the Animator app. The .gleam files only attach class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* 用户代码出错时，在画面上方显示可读的错误信息。 */
+.error-message {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 52px 16px 16px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ffb4ab;
+  background: rgba(10, 10, 20, 0.92);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+/* Fourier Motion Lab's explanatory panel replaces the code editor in this mode. */
+.fourier-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(86, 119, 177, 0.16), transparent 34%),
+    linear-gradient(155deg, #101225 0%, #0b0c18 100%);
+}
+.fourier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #2f3155;
+}
+.fourier-kicker {
+  color: #e8d8b0;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.fourier-badge {
+  padding: 4px 8px;
+  border: 1px solid #4e638c;
+  border-radius: 999px;
+  color: #9fd7f4;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+}
+.fourier-body {
+  padding: 28px 24px;
+  overflow: auto;
+}
+.fourier-target {
+  margin-bottom: 12px;
+  color: #f4d890;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 400;
+}
+.fourier-intro,
+.fourier-hint {
+  max-width: 52ch;
+  color: #aeb7cf;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.fourier-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 26px 0;
+}
+.fourier-stat {
+  padding: 12px;
+  border: 1px solid #303758;
+  border-radius: 6px;
+  background: rgba(17, 20, 40, 0.72);
+}
+.fourier-stat-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #7582a7;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.fourier-stat-value {
+  color: #e8edf8;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+.fourier-legend {
+  display: grid;
+  gap: 9px;
+  margin: 24px 0;
+  color: #aeb7cf;
+  font-size: 13px;
+}
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.legend-swatch {
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+}
+.legend-target { background: #7d91be; opacity: 0.45; }
+.legend-circles {
+  background: linear-gradient(90deg, #ff6b8a, #f4d890, #67dfb2, #65a8ff, #b27cff);
+}
+.legend-trace {
+  background: #f4d890;
+  box-shadow: 0 0 8px rgba(244, 216, 144, 0.45);
+}
+
+/* 固定在动画区域底部的形状与速度滑块。 */
+.controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 18px;
+  padding: 10px 12px;
+  border: 1px solid #3a3a5e;
+  border-radius: 6px;
+  background: rgba(15, 15, 30, 0.9);
+  backdrop-filter: blur(6px);
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: min(260px, 100%);
+}
+.control-label {
+  width: 44px;
+  color: #b8a888;
+  font-size: 12px;
+}
+.control input[type="range"] {
+  flex: 1;
+  min-width: 100px;
+  accent-color: #8a8aca;
+}
+.control-value {
+  width: 44px;
+  color: #e8d8b0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  text-align: right;
+}
+
+.drawing-control {
+  flex-basis: 100%;
+  justify-content: center;
+}
+.drawing-select {
+  width: min(280px, 100%);
+  padding: 5px 8px;
+  color: #e8d8b0;
+  background: #1a1a3e;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  font: inherit;
+}
+
