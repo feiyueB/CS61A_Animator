@@ -336,3 +336,50 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   font: inherit;
 }
 
+
+
+/* 分析操作始终可见，出错时仍能返回普通绘图或载入示例。 */
+.analysis-toolbar {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  pointer-events: none;
+}
+.analysis-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: auto; }
+.analysis-button, .analysis-example {
+  border: 1px solid #596791;
+  border-radius: 6px;
+  padding: 8px 13px;
+  background: #202642;
+  color: #e8d8b0;
+  font: inherit;
+  cursor: pointer;
+}
+.analysis-button { border-color: #b39c63; background: #302c32; }
+.analysis-button:hover, .analysis-example:hover { background: #343854; }
+.analysis-button:focus-visible, .analysis-example:focus-visible { outline: 2px solid #f4d890; outline-offset: 3px; }
+.analysis-caption {
+  max-width: 68ch;
+  text-align: center;
+  color: #9aa9c8;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 3px 8px;
+  background: rgba(10, 10, 20, 0.8);
+  border-radius: 4px;
+}
+.analysis-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; color: #aeb7cf; font-size: 11px; }
+.analysis-legend .legend-swatch { width: 16px; }
+.error-message { padding-top: 155px; padding-bottom: 175px; }
+.app.code-hidden .analysis-toolbar { left: 52px; }
+@media (max-width: 720px) {
+  .code-col { width: 42%; min-width: 240px; }
+  .analysis-toolbar { left: 8px; right: 8px; top: 10px; }
+  .analysis-caption { font-size: 11px; }
+  .control { min-width: 0; width: 100%; }
+}
